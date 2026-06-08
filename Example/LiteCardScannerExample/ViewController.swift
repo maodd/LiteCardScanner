@@ -51,14 +51,6 @@ final class ViewController: UIViewController {
         return l
     }()
 
-    private let nameLabel: UILabel = {
-        let l = UILabel()
-        l.font = .systemFont(ofSize: 15, weight: .regular)
-        l.textColor = .secondaryLabel
-        l.translatesAutoresizingMaskIntoConstraints = false
-        return l
-    }()
-
     // MARK: - Lifecycle
 
     override func viewDidLoad() {
@@ -75,8 +67,6 @@ final class ViewController: UIViewController {
         view.addSubview(scanButton)
         view.addSubview(cardView)
         cardView.addSubview(numberLabel)
-        cardView.addSubview(nameLabel)
-        nameLabel.isHidden = true // TODO: display it when debugging or feature fully working/tested.
         cardView.addSubview(expiryLabel)
         cardView.addSubview(cvvLabel)
 
@@ -94,11 +84,7 @@ final class ViewController: UIViewController {
             numberLabel.leadingAnchor.constraint(equalTo: cardView.leadingAnchor, constant: 20),
             numberLabel.trailingAnchor.constraint(equalTo: cardView.trailingAnchor, constant: -20),
 
-            nameLabel.topAnchor.constraint(equalTo: numberLabel.bottomAnchor, constant: 8),
-            nameLabel.leadingAnchor.constraint(equalTo: cardView.leadingAnchor, constant: 20),
-            nameLabel.trailingAnchor.constraint(equalTo: cardView.trailingAnchor, constant: -20),
-
-            expiryLabel.topAnchor.constraint(equalTo: nameLabel.bottomAnchor, constant: 4),
+            expiryLabel.topAnchor.constraint(equalTo: numberLabel.bottomAnchor, constant: 8),
             expiryLabel.leadingAnchor.constraint(equalTo: cardView.leadingAnchor, constant: 20),
             expiryLabel.trailingAnchor.constraint(equalTo: cardView.trailingAnchor, constant: -20),
 
@@ -124,7 +110,6 @@ final class ViewController: UIViewController {
 
     private func showResult(_ result: CardScanResult) {
         numberLabel.text = result.maskedCardNumber
-        nameLabel.text = result.cardholderName ?? "Name not detected"
         expiryLabel.text = result.expiryDate.map { "Expires \($0)" } ?? "Expiry not detected"
         cvvLabel.text = result.cvv.map { _ in "CVV •••" } ?? "CVV not detected"
         cardView.isHidden = false

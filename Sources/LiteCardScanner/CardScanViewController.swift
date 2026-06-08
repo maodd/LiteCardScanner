@@ -25,7 +25,6 @@ public final class CardScanViewController: UIViewController {
     private var detectedCardNumber: String?
     private var detectedExpiry: String?
     private var detectedCVV: String?
-    private var detectedCardholderName: String?
     private var didComplete = false
 
     // MARK: - Init
@@ -168,9 +167,6 @@ public final class CardScanViewController: UIViewController {
         if configuration.scanCVV, detectedCVV == nil {
             detectedCVV = CardParser.extractCVV(from: texts)
         }
-        if detectedCardholderName == nil {
-            detectedCardholderName = CardParser.extractCardholderName(from: texts)
-        }
 
         let cardReady = detectedCardNumber != nil
         let expiryReady = !configuration.scanExpiryDate || detectedExpiry != nil
@@ -182,8 +178,7 @@ public final class CardScanViewController: UIViewController {
         let result = CardScanResult(
             cardNumber: detectedCardNumber!,
             expiryDate: detectedExpiry,
-            cvv: detectedCVV,
-            cardholderName: detectedCardholderName
+            cvv: detectedCVV
         )
 
         DispatchQueue.main.async { [weak self] in

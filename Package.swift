@@ -12,5 +12,10 @@ let package = Package(
             name: "LiteCardScanner",
             path: "Sources/LiteCardScanner"
         ),
+        .testTarget(
+            name: "LiteCardScannerTests",
+            dependencies: ["LiteCardScanner"],
+            path: "Tests/LiteCardScannerTests"
+        ),
     ]
 )

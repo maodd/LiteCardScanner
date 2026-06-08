@@ -24,42 +24,6 @@ enum CardParser {
         return nil
     }
 
-    static func extractCardholderName(from observations: [String]) -> String? {
-        // Words that appear on cards but are never a person's name
-        let blocklist: Set<String> = [
-            "VISA", "MASTERCARD", "MAESTRO", "AMEX", "AMERICAN", "EXPRESS",
-            "DISCOVER", "UNIONPAY", "JCB", "DINERS", "CLUB", "RUPAY",
-            "DEBIT", "CREDIT", "PREPAID", "CONTACTLESS",
-            "PLATINUM", "GOLD", "SILVER", "CLASSIC", "STANDARD",
-            "SIGNATURE", "INFINITE", "WORLD", "ELITE", "PREMIER", "PREFERRED",
-            "VALID", "THRU", "THROUGH", "FROM", "SINCE", "MEMBER", "UNTIL",
-            "BANK", "CARD", "ACCOUNT", "AUTHORIZED", "SIGNATORY", "HOLDER",
-        ]
-
-        // Two to four uppercase words made of letters, hyphens, apostrophes, or a single dot (initial)
-        guard let nameRegex = try? NSRegularExpression(
-            pattern: #"^[A-Z][A-Z'\-]{1,19}(?:\s[A-Z][A-Z'\-\.]{0,19}){1,3}$"#
-        ) else { return nil }
-
-        for text in observations {
-            let trimmed = text.trimmingCharacters(in: .whitespaces)
-            // Must be all uppercase, no digits
-            guard !trimmed.isEmpty,
-                  trimmed == trimmed.uppercased(),
-                  !trimmed.contains(where: \.isNumber) else { continue }
-
-            let range = NSRange(trimmed.startIndex..., in: trimmed)
-            guard nameRegex.firstMatch(in: trimmed, range: range) != nil else { continue }
-
-            let words = trimmed.components(separatedBy: " ")
-            guard words.count >= 2,
-                  !words.contains(where: { blocklist.contains($0) }) else { continue }
-
-            return trimmed
-        }
-        return nil
-    }
-
     static func extractCVV(from observations: [String]) -> String? {
         // Pass 1 — explicit label in the same observation: "CVV 123", "CVC: 456", "CID 7890"
         let labeledPattern = "(?i)\\b(?:CVV2?|CVC2?|CID|CSC)[:\\s]+([0-9]{3,4})\\b"
