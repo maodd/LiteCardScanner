@@ -5,7 +5,7 @@ A lightweight iOS library for scanning payment cards using the device camera. Bu
 ## Demo
 
 <div align="center">
-  <video src="Assets/demo.mp4" autoplay loop muted playsinline width="260"></video>
+  <img src="Assets/demo.gif" width="260" alt="LiteCardScanner demo" />
 </div>
 
 ## Why another Card Scanner?
